@@ -1,0 +1,6 @@
+{
+  "name": "Spin The Wheel",
+  "description": "A responsive, mobile-first Spin The Wheel decision app with smooth HTML5 Canvas physics, synthesized Web Audio comedy sounds, custom wheels, and spin stats.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

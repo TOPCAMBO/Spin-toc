@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          var desc = Object.getOwnPropertyDescriptor(window, 'fetch');
+          if (desc && desc.get && !desc.set && desc.configurable) {
+            Object.defineProperty(window, 'fetch', {
+              get: desc.get,
+              set: function () {},
+              configurable: true,
+              enumerable: desc.enumerable,
+            });
+          }
+        } catch (e) {}
+        window.addEventListener(
+          'error',
+          function (event) {
+            if (
+              event &&
+              typeof event.filename === 'string' &&
+              (event.filename.indexOf('chrome-extension://') === 0 ||
+                event.filename.indexOf('moz-extension://') === 0)
+            ) {
+              event.preventDefault();
+              event.stopImmediatePropagation();
+            }
+          },
+          true
+        );
+      })();
+    </script>
+    <title>Spin The Wheel</title>
+    <meta
+      name="description"
+      content="A responsive, mobile-first Spin The Wheel decision app with smooth HTML5 Canvas physics, synthesized Web Audio comedy sounds, custom wheels, and spin stats."
+    />
+    <meta property="og:title" content="Spin The Wheel" />
+    <meta
+      property="og:description"
+      content="A responsive, mobile-first Spin The Wheel decision app with smooth HTML5 Canvas physics, synthesized Web Audio comedy sounds, custom wheels, and spin stats."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#2E7D32" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Spin Wheel" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="1024x1024"
+      href="/assets/aistudio/spin-funny-icon-1024_f4cb5fea.png"
+    />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+Khmer:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#222222] text-[#F8FAFC] antialiased selection:bg-[#FFC107] selection:text-[#111111]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

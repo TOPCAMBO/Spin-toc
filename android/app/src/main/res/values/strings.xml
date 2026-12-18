@@ -1,0 +1,8 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Spin Toc</string>
+    <string name="title_activity_main">Spin Toc</string>
+    <string name="package_name">com.spinthewheel.app</string>
+    <string name="custom_url_scheme">com.spinthewheel.app</string>
+</resources>
+
